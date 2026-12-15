@@ -1,0 +1,135 @@
+{
+  "n_bootstraps": 10000,
+  "seed": 42,
+  "multiple_testing_correction": {
+    "family_wise_error_rate_alpha": 0.05,
+    "bonferroni_threshold": 0.0125,
+    "method": "Bonferroni and Holm-Bonferroni step-down"
+  },
+  "pairwise_comparisons": {
+    "e1_regression": {
+      "baseline": "E1 (Regression Baseline)",
+      "sample_size": 2443,
+      "observed_r_base": 0.18940079633872597,
+      "observed_r_e5": 0.31761084160113917,
+      "delta_r": 0.1282100452624132,
+      "ci_95_delta_r": [
+        0.10593654506337336,
+        0.15055932679186398
+      ],
+      "ci_99_delta_r": [
+        0.09989176376823275,
+        0.15818131526465298
+      ],
+      "empirical_p_value_r": 0.0,
+      "observed_rho_base": 0.2119442342690718,
+      "observed_rho_e5": 0.3642224148993793,
+      "delta_rho": 0.15227818063030749,
+      "ci_95_delta_rho": [
+        0.12920091746508902,
+        0.1754917606233573
+      ],
+      "ci_99_delta_rho": [
+        0.12276305824182493,
+        0.18338303061280134
+      ],
+      "empirical_p_value_rho": 0.0,
+      "error_reduction_cohens_d": 0.11945965668466356,
+      "holm_bonferroni_threshold_r": 0.0125,
+      "statistically_significant_after_correction": true
+    },
+    "e2_multitask": {
+      "baseline": "E2 (Multitask Reg+Tok)",
+      "sample_size": 2443,
+      "observed_r_base": 0.2017052900394903,
+      "observed_r_e5": 0.31761084160113917,
+      "delta_r": 0.11590555156164886,
+      "ci_95_delta_r": [
+        0.09498986844731316,
+        0.13683098268321164
+      ],
+      "ci_99_delta_r": [
+        0.08932073761959546,
+        0.14322471315054455
+      ],
+      "empirical_p_value_r": 0.0,
+      "observed_rho_base": 0.2270494391461791,
+      "observed_rho_e5": 0.3642224148993793,
+      "delta_rho": 0.1371729757532002,
+      "ci_95_delta_rho": [
+        0.11505198292410358,
+        0.15924271303531853
+      ],
+      "ci_99_delta_rho": [
+        0.10835318142399286,
+        0.16660886364749525
+      ],
+      "empirical_p_value_rho": 0.0,
+      "error_reduction_cohens_d": 0.1321079697078931,
+      "holm_bonferroni_threshold_r": 0.016666666666666666,
+      "statistically_significant_after_correction": true
+    },
+    "e3_consistency": {
+      "baseline": "E3 (+Consistency Loss)",
+      "sample_size": 2443,
+      "observed_r_base": 0.20023117530609094,
+      "observed_r_e5": 0.31761084160113917,
+      "delta_r": 0.11737966629504823,
+      "ci_95_delta_r": [
+        0.09702994851670119,
+        0.13790887253561493
+      ],
+      "ci_99_delta_r": [
+        0.09152019128148432,
+        0.14421703242767814
+      ],
+      "empirical_p_value_r": 0.0,
+      "observed_rho_base": 0.22572638135986212,
+      "observed_rho_e5": 0.3642224148993793,
+      "delta_rho": 0.13849603353951717,
+      "ci_95_delta_rho": [
+        0.11680517890179457,
+        0.16026020676243016
+      ],
+      "ci_99_delta_rho": [
+        0.11033472876032054,
+        0.16680099934865253
+      ],
+      "empirical_p_value_rho": 0.0,
+      "error_reduction_cohens_d": 0.14718582314782241,
+      "holm_bonferroni_threshold_r": 0.025,
+      "statistically_significant_after_correction": true
+    },
+    "e4_ranking": {
+      "baseline": "E4 (+Language Ranking)",
+      "sample_size": 2443,
+      "observed_r_base": 0.2109447650156962,
+      "observed_r_e5": 0.31761084160113917,
+      "delta_r": 0.10666607658544297,
+      "ci_95_delta_r": [
+        0.0857594938152071,
+        0.128001949670168
+      ],
+      "ci_99_delta_r": [
+        0.07970203048786689,
+        0.13412108042677737
+      ],
+      "empirical_p_value_r": 0.0,
+      "observed_rho_base": 0.22369809042634908,
+      "observed_rho_e5": 0.3642224148993793,
+      "delta_rho": 0.1405243244730302,
+      "ci_95_delta_rho": [
+        0.1178751788395861,
+        0.1635136809129065
+      ],
+      "ci_99_delta_rho": [
+        0.11085677077888428,
+        0.17135611358630767
+      ],
+      "empirical_p_value_rho": 0.0,
+      "error_reduction_cohens_d": 0.09451644479070498,
+      "holm_bonferroni_threshold_r": 0.05,
+      "statistically_significant_after_correction": true
+    }
+  }
+}

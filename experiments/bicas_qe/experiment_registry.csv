@@ -1,0 +1,11 @@
+ID,Name,Type,Split,Params,Notes
+B0,v22_exp1_s42,Frozen Point QE,Full2443,118M,Primary MiniLM-L12 baseline
+B1,v22_exp2_NativeUnc,Frozen Heteroscedastic QE,Full2443,118M,Existing CSCA-QE uncertainty head
+B2,E5_NativeUnc,Frozen Uncertainty QE,Full2443,118M,Historical v1 E5 uncertainty
+B3,E6_XLMR_Base,Frozen Point QE,Full2443,278M,XLM-R-Base comparison
+B4,v22_s42_Mahalanobis_OOD,Post-hoc OOD,Full2443,118M+cov,Fit on train.parquet en-X pooled embeddings
+B5,v22_s42_Frozen_RBF_GP,Post-hoc SNGP-style GP,Full2443,118M+RBF,Frozen-backbone RBF distance proxy
+P1,v22_s42_Frozen_BiAlign_Omit,Frozen Alignment Probe,Full2443,0 extra,Tests if frozen cross-token alignment predicts natural error
+P2,v22_s42_Frozen_BiAlign_Entropy,Frozen Alignment Probe,Full2443,0 extra,Normalized cross-token attention entropy
+P3,v22_s42_Frozen_BiAlign_FertNorm,Frozen Alignment Probe,Full2443,0 extra,Fertility-residualized alignment omission
+P4,v22_s42_Combined_Align_Mahal,Frozen Hybrid Probe,Full2443,0 extra,Equal-weight z-sum of alignment + Mahalanobis

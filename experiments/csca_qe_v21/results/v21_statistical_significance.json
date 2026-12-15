@@ -1,0 +1,191 @@
+{
+  "selected_model": "v21_a2_focal_loss_s42_preds.csv",
+  "n_bootstraps": 2000,
+  "seed": 42,
+  "comparisons": {
+    "cometkiwi_matched": {
+      "name": "COMETKiwi-XL (wmt22-cometkiwi-da)",
+      "sample_size": 2443,
+      "r_base": 0.6698265570999237,
+      "r_v21": 0.24261749076373434,
+      "delta_r": -0.4272090663361893,
+      "ci_95_delta_r": [
+        -0.46682570098489085,
+        -0.3904801635813846
+      ],
+      "p_value_r": 1.0,
+      "rho_base": 0.6737788650730656,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": -0.45170780397040755,
+      "ci_95_delta_rho": [
+        -0.48948111139902956,
+        -0.4154176143243149
+      ],
+      "p_value_rho": 1.0,
+      "cohens_d": 1.2496531870222287,
+      "holm_bonferroni_threshold": 0.016666666666666666,
+      "statistically_significant": false
+    },
+    "e6_xlmr_backbone": {
+      "name": "CSCA-QE v2 Best (E6 XLM-R Base)",
+      "sample_size": 2443,
+      "r_base": 0.3369887229161872,
+      "r_v21": 0.24261749076373434,
+      "delta_r": -0.09437123215245286,
+      "ci_95_delta_r": [
+        -0.11993224621899573,
+        -0.06911288777261312
+      ],
+      "p_value_r": 1.0,
+      "rho_base": 0.3453791270049407,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": -0.12330806590228269,
+      "ci_95_delta_rho": [
+        -0.14963953298623042,
+        -0.09777456505272882
+      ],
+      "p_value_rho": 1.0,
+      "cohens_d": -0.0858515744167114,
+      "holm_bonferroni_threshold": 0.025,
+      "statistically_significant": false
+    },
+    "e5_original_minilm": {
+      "name": "CSCA-QE v1 Full (E5 MiniLM)",
+      "sample_size": 2443,
+      "r_base": 0.31761084160113917,
+      "r_v21": 0.24261749076373434,
+      "delta_r": -0.07499335083740483,
+      "ci_95_delta_r": [
+        -0.10487301049352163,
+        -0.045882886055441455
+      ],
+      "p_value_r": 1.0,
+      "rho_base": 0.3642224148993793,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": -0.14215135379672125,
+      "ci_95_delta_rho": [
+        -0.16978879492246143,
+        -0.11394085181424882
+      ],
+      "p_value_rho": 1.0,
+      "cohens_d": -0.007596945392119392,
+      "holm_bonferroni_threshold": 0.05,
+      "statistically_significant": false
+    },
+    "e2_multitask_minilm": {
+      "name": "CSCA-QE v1 Multitask (E2 MiniLM)",
+      "sample_size": 2443,
+      "r_base": 0.2017052900394903,
+      "r_v21": 0.24261749076373434,
+      "delta_r": 0.040912200724244036,
+      "ci_95_delta_r": [
+        0.010453952385918943,
+        0.06902184688955043
+      ],
+      "p_value_r": 0.004,
+      "rho_base": 0.2270494391461791,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": -0.004978378043521053,
+      "ci_95_delta_rho": [
+        -0.03223611087296495,
+        0.0215885124757727
+      ],
+      "p_value_rho": 0.628,
+      "cohens_d": 0.07178100851378762,
+      "holm_bonferroni_threshold": 0.0125,
+      "statistically_significant": true
+    },
+    "e1_regression_minilm": {
+      "name": "CSCA-QE v1 Regression Baseline (E1 MiniLM)",
+      "sample_size": 2443,
+      "r_base": 0.18940079633872597,
+      "r_v21": 0.24261749076373434,
+      "delta_r": 0.05321669442500837,
+      "ci_95_delta_r": [
+        0.02260394767535979,
+        0.08303605199133476
+      ],
+      "p_value_r": 0.0005,
+      "rho_base": 0.2119442342690718,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": 0.010126826833586233,
+      "ci_95_delta_rho": [
+        -0.01763064091179982,
+        0.037646058220213566
+      ],
+      "p_value_rho": 0.229,
+      "cohens_d": 0.06882937638752863,
+      "holm_bonferroni_threshold": 0.01,
+      "statistically_significant": true
+    },
+    "ablation_no_cons": {
+      "name": "CSCA-QE v2.1 Ablation: No Consistency",
+      "sample_size": 2443,
+      "r_base": 0.1661094722967352,
+      "r_v21": 0.24261749076373434,
+      "delta_r": 0.07650801846699914,
+      "ci_95_delta_r": [
+        0.04998473323097818,
+        0.10396498085349287
+      ],
+      "p_value_r": 0.0,
+      "rho_base": 0.18372570983444983,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": 0.038345351268208205,
+      "ci_95_delta_rho": [
+        0.016199269780931384,
+        0.060457348495302696
+      ],
+      "p_value_rho": 0.001,
+      "cohens_d": 0.06352713846048925,
+      "holm_bonferroni_threshold": 0.00625,
+      "statistically_significant": true
+    },
+    "ablation_no_rank": {
+      "name": "CSCA-QE v2.1 Ablation: No Language Ranking",
+      "sample_size": 2443,
+      "r_base": 0.18962170767725384,
+      "r_v21": 0.24261749076373434,
+      "delta_r": 0.05299578308648051,
+      "ci_95_delta_r": [
+        0.02872556514696925,
+        0.0790516022910756
+      ],
+      "p_value_r": 0.0,
+      "rho_base": 0.19082672957820307,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": 0.031244331524454966,
+      "ci_95_delta_rho": [
+        0.011049650714794574,
+        0.05156837811092705
+      ],
+      "p_value_rho": 0.0015,
+      "cohens_d": 0.03232488115174744,
+      "holm_bonferroni_threshold": 0.0071428571428571435,
+      "statistically_significant": true
+    },
+    "ablation_no_unc": {
+      "name": "CSCA-QE v2.1 Ablation: No Uncertainty",
+      "sample_size": 2443,
+      "r_base": 0.12676911620554304,
+      "r_v21": 0.24261749076373434,
+      "delta_r": 0.1158483745581913,
+      "ci_95_delta_r": [
+        0.09347414212919655,
+        0.13737782423031006
+      ],
+      "p_value_r": 0.0,
+      "rho_base": 0.11966464398338161,
+      "rho_v21": 0.22207106110265804,
+      "delta_rho": 0.10240641711927642,
+      "ci_95_delta_rho": [
+        0.08123280358457853,
+        0.12233372265558218
+      ],
+      "p_value_rho": 0.0,
+      "cohens_d": 0.0890553140273542,
+      "holm_bonferroni_threshold": 0.008333333333333333,
+      "statistically_significant": true
+    }
+  }
+}

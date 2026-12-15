@@ -1,0 +1,11 @@
+Experiment,Token_Loss,BAD_Precision,BAD_F1_Default_050,BAD_F1_Calibrated,Calibrated_Threshold,Token_AUROC,Token_AUPRC
+v21_a1_weighted_ce_s42,weighted_ce,0.5618,0.4561,0.5618,0.32,0.5987,0.4814
+v21_a2_focal_loss_s42,focal,0.5369,0.1762,0.5369,0.44,0.5815,0.4635
+v21_b_adaptive_consistency_s42,weighted_ce,0.4237,0.3913,0.4237,0.48,0.5344,0.4463
+v21_c_language_ranking_s42,weighted_ce,0.4901,0.4599,0.4901,0.46,0.59,0.4779
+v21_d_full_csca_v21_s42,weighted_ce,0.5674,0.5239,0.5674,0.2,0.4752,0.3901
+v21_ablation_no_cons_s42,weighted_ce,0.5674,0.5343,0.5674,0.2,0.4712,0.3875
+v21_ablation_no_rank_s42,weighted_ce,0.5674,0.5366,0.5674,0.2,0.4814,0.3938
+v21_ablation_no_unc_s42,weighted_ce,0.4658,0.4298,0.4658,0.46,0.5835,0.4742
+v21_a2_focal_loss_s43,focal,0.57,0.0528,0.57,0.4,0.5581,0.4458
+v21_a2_focal_loss_s44,focal,0.5639,0.1711,0.5639,0.42,0.5439,0.4418

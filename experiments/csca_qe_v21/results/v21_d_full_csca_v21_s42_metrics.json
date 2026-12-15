@@ -1,0 +1,173 @@
+{
+  "experiment_id": "v21_d_full_csca_v21",
+  "seed": 42,
+  "description": "Full CSCA-QE v2.1: Protected Token Head + Refined Consistency + Within-LP Ranking + Uncertainty",
+  "backbone": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "epochs": 3,
+  "training_time_sec": 2072.07,
+  "best_val_r": 0.41404205560684204,
+  "val_calibrated_threshold": 0.2,
+  "test_sentence_metrics": {
+    "pearson_r": 0.1804177612066269,
+    "spearman_rho": 0.1856062062923999,
+    "mae": 19.751867294311523,
+    "rmse": 25.59203338623047
+  },
+  "test_token_default_050": {
+    "threshold": 0.5,
+    "bad_precision": 0.3874554353737386,
+    "bad_recall": 0.8087790110998991,
+    "bad_f1": 0.5239204150835478,
+    "ok_precision": 0.562734352466109,
+    "ok_recall": 0.16139973527465254,
+    "ok_f1": 0.2508518161362906,
+    "macro_f1": 0.3873861156099192,
+    "auroc": 0.47521569769053185,
+    "auprc": 0.3900998699708388,
+    "confusion_matrix": [
+      [
+        1951,
+        10137
+      ],
+      [
+        1516,
+        6412
+      ]
+    ]
+  },
+  "test_token_calibrated": {
+    "threshold": 0.2,
+    "bad_precision": 0.39608313349320545,
+    "bad_recall": 1.0,
+    "bad_f1": 0.5674205553965073,
+    "ok_precision": 0.0,
+    "ok_recall": 0.0,
+    "ok_f1": 0.0,
+    "macro_f1": 0.28371027769825363,
+    "auroc": 0.47521569769053185,
+    "auprc": 0.3900998699708388,
+    "confusion_matrix": [
+      [
+        0,
+        12088
+      ],
+      [
+        0,
+        7928
+      ]
+    ]
+  },
+  "per_language": {
+    "en-gu": {
+      "pearson_r": 0.3500492572784424,
+      "spearman_rho": 0.3547397143179747,
+      "mae": 16.977218627929688,
+      "rmse": 19.557811737060547
+    },
+    "en-hi": {
+      "pearson_r": 0.3785194456577301,
+      "spearman_rho": 0.23160953835903111,
+      "mae": 10.922602653503418,
+      "rmse": 14.630905151367188
+    },
+    "en-ml": {
+      "pearson_r": 0.3316478133201599,
+      "spearman_rho": 0.319858587718563,
+      "mae": 20.747722625732422,
+      "rmse": 23.623958587646484
+    },
+    "en-mr": {
+      "pearson_r": 0.3309900760650635,
+      "spearman_rho": 0.3382456936735275,
+      "mae": 13.502013206481934,
+      "rmse": 17.495271682739258
+    },
+    "en-ta": {
+      "pearson_r": 0.4622470736503601,
+      "spearman_rho": 0.47735478011176946,
+      "mae": 12.358551025390625,
+      "rmse": 15.013436317443848
+    },
+    "en-te": {
+      "pearson_r": 0.059904638677835464,
+      "spearman_rho": -0.05818719877010645,
+      "mae": 17.857206344604492,
+      "rmse": 21.633380889892578
+    },
+    "et-en": {
+      "pearson_r": 0.2694905698299408,
+      "spearman_rho": 0.33863041866111593,
+      "mae": 28.291927337646484,
+      "rmse": 34.64763259887695
+    },
+    "ne-en": {
+      "pearson_r": 0.2298683226108551,
+      "spearman_rho": 0.21772761525536394,
+      "mae": 45.95935821533203,
+      "rmse": 48.81249237060547
+    },
+    "si-en": {
+      "pearson_r": 0.314972847700119,
+      "spearman_rho": 0.2678343261328552,
+      "mae": 34.436649322509766,
+      "rmse": 38.83961868286133
+    }
+  },
+  "macro_pearson_r": 0.3030766716433896,
+  "macro_spearman_rho": 0.276423719495566,
+  "cross_lingual_pearson_r": -0.21121308207511902,
+  "uncertainty_error_spearman": 0.017733074711657797,
+  "risk_coverage": {
+    "aurc": 17.96532015800476,
+    "coverages": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "risks": [
+      15.9589204788208,
+      18.515195846557617,
+      19.454254150390625,
+      20.473155975341797,
+      21.21648406982422,
+      21.352436065673828,
+      20.786396026611328,
+      20.245542526245117,
+      19.754343032836914,
+      19.751867294311523
+    ]
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "avg_loss": -29.39465704679489,
+      "val_pearson_r": 0.235226571559906,
+      "val_spearman_rho": 0.251511254281626,
+      "val_bad_f1": 0.4623810896511963,
+      "optimal_threshold": 0.5599999999999998
+    },
+    {
+      "epoch": 2,
+      "avg_loss": -41.63964319864909,
+      "val_pearson_r": 0.3944222629070282,
+      "val_spearman_rho": 0.390752373894851,
+      "val_bad_f1": 0.462336664104535,
+      "optimal_threshold": 0.2
+    },
+    {
+      "epoch": 3,
+      "avg_loss": -47.32381830851237,
+      "val_pearson_r": 0.41404205560684204,
+      "val_spearman_rho": 0.3860064605611163,
+      "val_bad_f1": 0.462336664104535,
+      "optimal_threshold": 0.2
+    }
+  ]
+}

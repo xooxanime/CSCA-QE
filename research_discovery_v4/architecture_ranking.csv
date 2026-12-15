@@ -1,0 +1,16 @@
+Rank,ID,Name,RQ_Focus,Originality_30,Significance_25,Distinctiveness_20,Testability_15,Feasibility_10,Weighted_Score,Collision_Tier
+1,C11,BICAS-QE (Bidirectional Cross-Attention Sufficiency-Gated QE),RQ-C+B,8.2,8.8,8.3,9.0,8.5,8.52,4-5
+2,C14,EIB-SR (Evidential Information Bottleneck with Sufficiency Routing),RQ-C+B+A,7.8,8.2,7.9,8.0,7.5,7.92,4
+3,C1,DSF-QE (Dual-Scale Factorized QE),RQ-A+B,7.0,8.0,7.2,8.5,8.5,7.67,3-4
+4,C6,EC-SNGP-QE (Evidence-Coupled Spectral-Normalized GP QE),RQ-B,6.2,8.0,6.5,8.8,8.5,7.33,3
+5,C7,CG-ConfQE (Covariate-Continuous Group-Conditional Conformal QE),RQ-B,6.0,7.8,5.8,9.2,9.5,7.24,3
+6,C12,APVI-QE (Amortized Pointwise V-Information QE),RQ-C,6.8,7.0,6.5,8.0,7.0,6.99,3
+7,C9,MAE-QE (Manifold-Anchored Evidential QE),RQ-B,6.2,7.2,6.2,8.0,8.0,6.90,3
+8,C15,CFAN-QE (Contrastive Foil-Calibrated Adequacy & Abstention),RQ-C+B,5.8,7.4,5.5,8.5,8.0,6.77,2-3
+9,C3,CMIB-QE (Conditional Mutual Information Bottleneck),RQ-A,5.5,6.8,5.8,7.5,7.5,6.39,3
+10,C8,SR-MoE-QE (Selective-Risk Mixture-of-Experts QE),RQ-B,5.2,6.5,5.5,7.5,7.0,6.11,2-3
+11,C4,RFAC-QE (Rank-First Anchor-Calibrated QE),RQ-A,4.0,6.5,4.2,8.5,9.0,5.84,1-2
+12,C2,LCH-QE (Language-Conditional Hypernetwork Calibration),RQ-A,4.8,5.5,5.0,6.5,6.5,5.44,2
+13,C13,DG-QE (Dual-Graph Semantic Coverage QE),RQ-C,5.0,5.5,5.5,5.0,4.0,5.13,2-3
+14,C5,DSS-QE (Dual-Stream Script-Separated QE),RQ-A,4.0,5.0,4.2,7.5,8.5,5.27,2
+15,C10,EMP-QE (Second-Order Error Meta-Predictor),RQ-B,3.5,6.0,3.5,8.5,9.0,5.43,1

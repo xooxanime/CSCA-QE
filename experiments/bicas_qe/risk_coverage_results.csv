@@ -1,0 +1,145 @@
+Method,Group,Coverage,Selective_MAE,Selective_r
+v22_exp2_NativeUnc,Overall,1.0,19.29,0.1971
+v22_exp2_NativeUnc,Overall,0.9,19.56,0.138
+v22_exp2_NativeUnc,Overall,0.8,19.54,0.0986
+v22_exp2_NativeUnc,Overall,0.7,19.87,0.0913
+v22_exp2_NativeUnc,Overall,0.5,20.45,0.1078
+v22_exp2_NativeUnc,Overall,0.3,21.32,0.0392
+v22_exp2_NativeUnc,Seen (en-X),1.0,14.64,0.3551
+v22_exp2_NativeUnc,Seen (en-X),0.9,14.57,0.2767
+v22_exp2_NativeUnc,Seen (en-X),0.8,14.27,0.2322
+v22_exp2_NativeUnc,Seen (en-X),0.7,14.04,0.209
+v22_exp2_NativeUnc,Seen (en-X),0.5,14.24,0.1839
+v22_exp2_NativeUnc,Seen (en-X),0.3,14.26,0.1407
+v22_exp2_NativeUnc,Unseen (X-en),1.0,34.38,0.1476
+v22_exp2_NativeUnc,Unseen (X-en),0.9,34.98,0.0966
+v22_exp2_NativeUnc,Unseen (X-en),0.8,35.2,0.0107
+v22_exp2_NativeUnc,Unseen (X-en),0.7,35.79,0.0645
+v22_exp2_NativeUnc,Unseen (X-en),0.5,35.67,0.0627
+v22_exp2_NativeUnc,Unseen (X-en),0.3,35.79,0.0107
+E5_NativeUnc,Overall,1.0,19.48,0.3176
+E5_NativeUnc,Overall,0.9,19.12,0.3345
+E5_NativeUnc,Overall,0.8,18.55,0.3464
+E5_NativeUnc,Overall,0.7,17.57,0.3624
+E5_NativeUnc,Overall,0.5,16.45,0.4157
+E5_NativeUnc,Overall,0.3,14.81,0.5026
+E5_NativeUnc,Seen (en-X),1.0,15.08,0.411
+E5_NativeUnc,Seen (en-X),0.9,14.94,0.4346
+E5_NativeUnc,Seen (en-X),0.8,14.74,0.4573
+E5_NativeUnc,Seen (en-X),0.7,14.66,0.4788
+E5_NativeUnc,Seen (en-X),0.5,14.61,0.5022
+E5_NativeUnc,Seen (en-X),0.3,14.07,0.5151
+E5_NativeUnc,Unseen (X-en),1.0,33.73,0.2895
+E5_NativeUnc,Unseen (X-en),0.9,33.13,0.2803
+E5_NativeUnc,Unseen (X-en),0.8,33.01,0.2797
+E5_NativeUnc,Unseen (X-en),0.7,32.87,0.2781
+E5_NativeUnc,Unseen (X-en),0.5,30.99,0.2245
+E5_NativeUnc,Unseen (X-en),0.3,29.14,0.2276
+v22_s42_Mahalanobis_OOD,Overall,1.0,18.48,0.2708
+v22_s42_Mahalanobis_OOD,Overall,0.9,18.1,0.2793
+v22_s42_Mahalanobis_OOD,Overall,0.8,17.85,0.2831
+v22_s42_Mahalanobis_OOD,Overall,0.7,17.41,0.2905
+v22_s42_Mahalanobis_OOD,Overall,0.5,17.47,0.2742
+v22_s42_Mahalanobis_OOD,Overall,0.3,17.02,0.2809
+v22_s42_Mahalanobis_OOD,Seen (en-X),1.0,14.36,0.3538
+v22_s42_Mahalanobis_OOD,Seen (en-X),0.9,14.42,0.3592
+v22_s42_Mahalanobis_OOD,Seen (en-X),0.8,14.27,0.3578
+v22_s42_Mahalanobis_OOD,Seen (en-X),0.7,14.42,0.3464
+v22_s42_Mahalanobis_OOD,Seen (en-X),0.5,15.09,0.3212
+v22_s42_Mahalanobis_OOD,Seen (en-X),0.3,15.46,0.3195
+v22_s42_Mahalanobis_OOD,Unseen (X-en),1.0,31.81,0.1319
+v22_s42_Mahalanobis_OOD,Unseen (X-en),0.9,32.07,0.1503
+v22_s42_Mahalanobis_OOD,Unseen (X-en),0.8,32.25,0.1839
+v22_s42_Mahalanobis_OOD,Unseen (X-en),0.7,33.03,0.1824
+v22_s42_Mahalanobis_OOD,Unseen (X-en),0.5,33.66,0.2766
+v22_s42_Mahalanobis_OOD,Unseen (X-en),0.3,35.72,0.2366
+v22_s42_Frozen_RBF_GP,Overall,1.0,18.48,0.2708
+v22_s42_Frozen_RBF_GP,Overall,0.9,18.25,0.2867
+v22_s42_Frozen_RBF_GP,Overall,0.8,17.83,0.2929
+v22_s42_Frozen_RBF_GP,Overall,0.7,17.32,0.2994
+v22_s42_Frozen_RBF_GP,Overall,0.5,17.06,0.3148
+v22_s42_Frozen_RBF_GP,Overall,0.3,16.5,0.3174
+v22_s42_Frozen_RBF_GP,Seen (en-X),1.0,14.36,0.3538
+v22_s42_Frozen_RBF_GP,Seen (en-X),0.9,14.26,0.3649
+v22_s42_Frozen_RBF_GP,Seen (en-X),0.8,14.23,0.3668
+v22_s42_Frozen_RBF_GP,Seen (en-X),0.7,14.38,0.3591
+v22_s42_Frozen_RBF_GP,Seen (en-X),0.5,14.73,0.379
+v22_s42_Frozen_RBF_GP,Seen (en-X),0.3,15.24,0.3857
+v22_s42_Frozen_RBF_GP,Unseen (X-en),1.0,31.81,0.1319
+v22_s42_Frozen_RBF_GP,Unseen (X-en),0.9,32.21,0.1717
+v22_s42_Frozen_RBF_GP,Unseen (X-en),0.8,32.49,0.2027
+v22_s42_Frozen_RBF_GP,Unseen (X-en),0.7,32.34,0.1924
+v22_s42_Frozen_RBF_GP,Unseen (X-en),0.5,33.02,0.2672
+v22_s42_Frozen_RBF_GP,Unseen (X-en),0.3,34.47,0.2945
+v22_s42_Frozen_BiAlign_Omit,Overall,1.0,18.48,0.2708
+v22_s42_Frozen_BiAlign_Omit,Overall,0.9,18.92,0.2901
+v22_s42_Frozen_BiAlign_Omit,Overall,0.8,19.49,0.3049
+v22_s42_Frozen_BiAlign_Omit,Overall,0.7,20.29,0.3222
+v22_s42_Frozen_BiAlign_Omit,Overall,0.5,22.35,0.4071
+v22_s42_Frozen_BiAlign_Omit,Overall,0.3,24.85,0.4992
+v22_s42_Frozen_BiAlign_Omit,Seen (en-X),1.0,14.36,0.3538
+v22_s42_Frozen_BiAlign_Omit,Seen (en-X),0.9,14.43,0.3405
+v22_s42_Frozen_BiAlign_Omit,Seen (en-X),0.8,14.41,0.3318
+v22_s42_Frozen_BiAlign_Omit,Seen (en-X),0.7,14.37,0.3131
+v22_s42_Frozen_BiAlign_Omit,Seen (en-X),0.5,14.65,0.2553
+v22_s42_Frozen_BiAlign_Omit,Seen (en-X),0.3,14.72,0.2401
+v22_s42_Frozen_BiAlign_Omit,Unseen (X-en),1.0,31.81,0.1319
+v22_s42_Frozen_BiAlign_Omit,Unseen (X-en),0.9,31.51,0.1343
+v22_s42_Frozen_BiAlign_Omit,Unseen (X-en),0.8,32.2,0.218
+v22_s42_Frozen_BiAlign_Omit,Unseen (X-en),0.7,32.18,0.1672
+v22_s42_Frozen_BiAlign_Omit,Unseen (X-en),0.5,34.14,0.1943
+v22_s42_Frozen_BiAlign_Omit,Unseen (X-en),0.3,35.38,0.1957
+v22_s42_Frozen_BiAlign_Entropy,Overall,1.0,18.48,0.2708
+v22_s42_Frozen_BiAlign_Entropy,Overall,0.9,18.97,0.2237
+v22_s42_Frozen_BiAlign_Entropy,Overall,0.8,19.42,0.1948
+v22_s42_Frozen_BiAlign_Entropy,Overall,0.7,20.02,0.1716
+v22_s42_Frozen_BiAlign_Entropy,Overall,0.5,22.0,0.1009
+v22_s42_Frozen_BiAlign_Entropy,Overall,0.3,27.02,0.0794
+v22_s42_Frozen_BiAlign_Entropy,Seen (en-X),1.0,14.36,0.3538
+v22_s42_Frozen_BiAlign_Entropy,Seen (en-X),0.9,14.36,0.3291
+v22_s42_Frozen_BiAlign_Entropy,Seen (en-X),0.8,14.5,0.315
+v22_s42_Frozen_BiAlign_Entropy,Seen (en-X),0.7,14.16,0.3337
+v22_s42_Frozen_BiAlign_Entropy,Seen (en-X),0.5,13.85,0.3313
+v22_s42_Frozen_BiAlign_Entropy,Seen (en-X),0.3,13.0,0.3249
+v22_s42_Frozen_BiAlign_Entropy,Unseen (X-en),1.0,31.81,0.1319
+v22_s42_Frozen_BiAlign_Entropy,Unseen (X-en),0.9,31.44,0.1368
+v22_s42_Frozen_BiAlign_Entropy,Unseen (X-en),0.8,31.28,0.1308
+v22_s42_Frozen_BiAlign_Entropy,Unseen (X-en),0.7,31.37,0.1114
+v22_s42_Frozen_BiAlign_Entropy,Unseen (X-en),0.5,30.33,0.1438
+v22_s42_Frozen_BiAlign_Entropy,Unseen (X-en),0.3,29.68,0.1306
+v22_s42_Frozen_BiAlign_FertNorm,Overall,1.0,18.48,0.2708
+v22_s42_Frozen_BiAlign_FertNorm,Overall,0.9,18.89,0.2847
+v22_s42_Frozen_BiAlign_FertNorm,Overall,0.8,19.45,0.2992
+v22_s42_Frozen_BiAlign_FertNorm,Overall,0.7,20.16,0.324
+v22_s42_Frozen_BiAlign_FertNorm,Overall,0.5,22.25,0.397
+v22_s42_Frozen_BiAlign_FertNorm,Overall,0.3,24.71,0.5023
+v22_s42_Frozen_BiAlign_FertNorm,Seen (en-X),1.0,14.36,0.3538
+v22_s42_Frozen_BiAlign_FertNorm,Seen (en-X),0.9,14.34,0.3347
+v22_s42_Frozen_BiAlign_FertNorm,Seen (en-X),0.8,14.31,0.3276
+v22_s42_Frozen_BiAlign_FertNorm,Seen (en-X),0.7,14.3,0.3011
+v22_s42_Frozen_BiAlign_FertNorm,Seen (en-X),0.5,14.35,0.253
+v22_s42_Frozen_BiAlign_FertNorm,Seen (en-X),0.3,14.64,0.2388
+v22_s42_Frozen_BiAlign_FertNorm,Unseen (X-en),1.0,31.81,0.1319
+v22_s42_Frozen_BiAlign_FertNorm,Unseen (X-en),0.9,31.34,0.1392
+v22_s42_Frozen_BiAlign_FertNorm,Unseen (X-en),0.8,32.12,0.1996
+v22_s42_Frozen_BiAlign_FertNorm,Unseen (X-en),0.7,32.39,0.1856
+v22_s42_Frozen_BiAlign_FertNorm,Unseen (X-en),0.5,33.43,0.1759
+v22_s42_Frozen_BiAlign_FertNorm,Unseen (X-en),0.3,36.08,0.1524
+v22_s42_Combined_Align_Mahal,Overall,1.0,18.48,0.2708
+v22_s42_Combined_Align_Mahal,Overall,0.9,18.66,0.2866
+v22_s42_Combined_Align_Mahal,Overall,0.8,19.05,0.2857
+v22_s42_Combined_Align_Mahal,Overall,0.7,19.38,0.3044
+v22_s42_Combined_Align_Mahal,Overall,0.5,20.06,0.3357
+v22_s42_Combined_Align_Mahal,Overall,0.3,21.17,0.4072
+v22_s42_Combined_Align_Mahal,Seen (en-X),1.0,14.36,0.3538
+v22_s42_Combined_Align_Mahal,Seen (en-X),0.9,14.41,0.3558
+v22_s42_Combined_Align_Mahal,Seen (en-X),0.8,14.4,0.3292
+v22_s42_Combined_Align_Mahal,Seen (en-X),0.7,14.56,0.3142
+v22_s42_Combined_Align_Mahal,Seen (en-X),0.5,14.58,0.2531
+v22_s42_Combined_Align_Mahal,Seen (en-X),0.3,15.25,0.1817
+v22_s42_Combined_Align_Mahal,Unseen (X-en),1.0,31.81,0.1319
+v22_s42_Combined_Align_Mahal,Unseen (X-en),0.9,31.9,0.1539
+v22_s42_Combined_Align_Mahal,Unseen (X-en),0.8,32.32,0.2142
+v22_s42_Combined_Align_Mahal,Unseen (X-en),0.7,33.06,0.2521
+v22_s42_Combined_Align_Mahal,Unseen (X-en),0.5,34.64,0.2341
+v22_s42_Combined_Align_Mahal,Unseen (X-en),0.3,35.99,0.249

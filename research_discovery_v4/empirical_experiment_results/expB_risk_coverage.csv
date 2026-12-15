@@ -1,0 +1,13 @@
+Model,Group,Coverage,Selective_MAE,Selective_r,AURC,Oracle_AURC,Unc_Err_Spearman
+E5_Uncertainty,Overall,1.0,19.48,0.3176,16.35,8.25,0.1937
+E5_Uncertainty,Overall,0.9,19.12,0.3345,16.35,8.25,0.1937
+E5_Uncertainty,Overall,0.8,18.55,0.3464,16.35,8.25,0.1937
+E5_Uncertainty,Overall,0.7,17.57,0.3624,16.35,8.25,0.1937
+E5_Uncertainty,Overall,0.5,16.45,0.4157,16.35,8.25,0.1937
+E5_Uncertainty,Overall,0.3,14.81,0.5026,16.35,8.25,0.1937
+v22_exp2_FullCSCA,Overall,1.0,19.29,0.1971,20.01,7.97,-0.0494
+v22_exp2_FullCSCA,Overall,0.9,19.56,0.138,20.01,7.97,-0.0494
+v22_exp2_FullCSCA,Overall,0.8,19.54,0.0986,20.01,7.97,-0.0494
+v22_exp2_FullCSCA,Overall,0.7,19.87,0.0913,20.01,7.97,-0.0494
+v22_exp2_FullCSCA,Overall,0.5,20.45,0.1078,20.01,7.97,-0.0494
+v22_exp2_FullCSCA,Overall,0.3,21.32,0.0392,20.01,7.97,-0.0494

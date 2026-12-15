@@ -1,0 +1,58 @@
+{
+  "experiment_id": "e7_adaptive_consistency",
+  "description": "E6 + Adaptive Consistency (severity-aware, confidence-weighted, stop-token-grad)",
+  "backbone": "FacebookAI/xlm-roberta-base",
+  "seed": 42,
+  "epochs": 3,
+  "training_time_sec": 6951.54,
+  "best_val_r": 0.5049319267272949,
+  "val_calibrated_threshold": 0.4399999999999999,
+  "test_sentence_metrics": {
+    "pearson_r": 0.3560912609100342,
+    "spearman_rho": 0.36301591218125717,
+    "mae": 18.602245330810547,
+    "rmse": 24.338512420654297
+  },
+  "test_token_default_050": {
+    "threshold": 0.5,
+    "bad_f1": 0.2954044429370867,
+    "bad_precision": 0.4933446615689606,
+    "bad_recall": 0.2108193150187583,
+    "macro_f1": 0.5085994427608098
+  },
+  "test_token_calibrated": {
+    "threshold": 0.4399999999999999,
+    "bad_f1": 0.48765034364261167,
+    "bad_precision": 0.43827815847891133,
+    "bad_recall": 0.5495582718141111,
+    "macro_f1": 0.5367505190435281
+  },
+  "test_cross_lingual_pearson_r": 0.20715881884098053,
+  "test_uncertainty_error_spearman": 0.18609814462034216,
+  "train_history": [
+    {
+      "epoch": 1,
+      "avg_loss": -0.8193109659974773,
+      "val_pearson_r": 0.3717406094074249,
+      "val_spearman_rho": 0.36518576553609616,
+      "val_bad_f1": 0.45015079707022837,
+      "val_optimal_threshold": 0.4399999999999999
+    },
+    {
+      "epoch": 2,
+      "avg_loss": -1.346866488456726,
+      "val_pearson_r": 0.4746636152267456,
+      "val_spearman_rho": 0.4557323809191048,
+      "val_bad_f1": 0.4595700595700596,
+      "val_optimal_threshold": 0.4399999999999999
+    },
+    {
+      "epoch": 3,
+      "avg_loss": -1.4960409463445346,
+      "val_pearson_r": 0.5049319267272949,
+      "val_spearman_rho": 0.4932313884163317,
+      "val_bad_f1": 0.45994281549587934,
+      "val_optimal_threshold": 0.4399999999999999
+    }
+  ]
+}

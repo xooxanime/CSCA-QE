@@ -1,0 +1,7 @@
+Variant,Change,Pooled_r,Macro_r,BAD_F1_Cal,Token_AUROC,Unc_Spearman
+v21_d_full_csca_v21_s42,Full v2.1 (Mean Pool + Hetero NLL + Cons + Rank),0.1804,0.3031,0.5674,0.4752,0.0177
+v21_ablation_no_cons_s42,Remove Adaptive Consistency,0.1661,0.2936,0.5674,0.4712,-0.0049
+v21_ablation_no_rank_s42,Remove Within-LP Ranking,0.1896,0.3041,0.5674,0.4814,0.0246
+v21_ablation_no_unc_s42,Remove Heteroscedastic Uncertainty (Smooth L1),0.1268,0.2599,0.4658,0.5835,0.0
+v22_exp1_attn_focal_s42,v2.2: Attn Pool + Smooth L1 + Focal + LP-Balanced,0.2708,0.224,0.5573,0.5774,0.0
+v22_exp2_full_csca_s42,v2.2: Add Hetero NLL + Cons + Rank to Exp1,0.1971,0.2751,0.5304,0.4807,-0.0494

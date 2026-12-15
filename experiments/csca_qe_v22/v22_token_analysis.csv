@@ -1,0 +1,5 @@
+Experiment,Token_Temp,Calibrated_Threshold,BAD_F1_Temp_050,BAD_F1_Calibrated,Token_AUROC,Token_AUPRC
+v22_exp1_attn_focal_s42,0.276,0.25,0.1971,0.5573,0.5774,0.4577
+v22_exp2_full_csca_s42,0.243,0.25,0.0003,0.5304,0.4807,0.3907
+v22_exp1_attn_focal_s43,0.2,0.25,0.0272,0.511,0.5267,0.4175
+v22_exp1_attn_focal_s44,0.249,0.25,0.0082,0.5608,0.5535,0.4291

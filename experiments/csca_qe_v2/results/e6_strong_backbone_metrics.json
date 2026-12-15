@@ -1,0 +1,58 @@
+{
+  "experiment_id": "e6_strong_backbone",
+  "description": "Strong Pretrained Backbone + Original CSCA-QE objectives",
+  "backbone": "FacebookAI/xlm-roberta-base",
+  "seed": 42,
+  "epochs": 3,
+  "training_time_sec": 6917.83,
+  "best_val_r": 0.4812735915184021,
+  "val_calibrated_threshold": 0.3999999999999999,
+  "test_sentence_metrics": {
+    "pearson_r": 0.3369887173175812,
+    "spearman_rho": 0.3453791270049407,
+    "mae": 19.061311721801758,
+    "rmse": 24.810489654541016
+  },
+  "test_token_default_050": {
+    "threshold": 0.5,
+    "bad_f1": 0.44505194095133954,
+    "bad_precision": 0.4468162966577214,
+    "bad_recall": 0.4433014643591916,
+    "macro_f1": 0.5412975452881921
+  },
+  "test_token_calibrated": {
+    "threshold": 0.3999999999999999,
+    "bad_f1": 0.5246010010388139,
+    "bad_precision": 0.43012001548586914,
+    "bad_recall": 0.6722739924966719,
+    "macro_f1": 0.5165717101259675
+  },
+  "test_cross_lingual_pearson_r": 0.17545542120933533,
+  "test_uncertainty_error_spearman": 0.1788682192991989,
+  "train_history": [
+    {
+      "epoch": 1,
+      "avg_loss": -0.40141941865285236,
+      "val_pearson_r": 0.357110857963562,
+      "val_spearman_rho": 0.3426348379156432,
+      "val_bad_f1": 0.4346363729965336,
+      "val_optimal_threshold": 0.4599999999999999
+    },
+    {
+      "epoch": 2,
+      "avg_loss": -0.8988839282592138,
+      "val_pearson_r": 0.44300737977027893,
+      "val_spearman_rho": 0.4274134400157954,
+      "val_bad_f1": 0.457520756902877,
+      "val_optimal_threshold": 0.47999999999999987
+    },
+    {
+      "epoch": 3,
+      "avg_loss": -1.0732817689577738,
+      "val_pearson_r": 0.4812735915184021,
+      "val_spearman_rho": 0.46442876954786705,
+      "val_bad_f1": 0.46069435247374896,
+      "val_optimal_threshold": 0.3999999999999999
+    }
+  ]
+}

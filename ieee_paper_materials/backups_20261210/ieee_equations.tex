@@ -1,0 +1,107 @@
+% IEEE LaTeX Equations for CSCA-QE
+% Verified line-by-line against src/, experiments/csca_qe_v2/src/,
+% experiments/csca_qe_v21/src/, and experiments/csca_qe_v22/src/.
+
+% =====================================================================
+% 1. Pooling (v2.2 Lightweight Additive Attention Pooling: model_v22.py:35-45)
+% =====================================================================
+\begin{equation}
+\alpha_t = \frac{\exp(\mathbf{w}_a^\top \mathbf{h}_t)\, M_t}{\sum_{k=1}^{L} \exp(\mathbf{w}_a^\top \mathbf{h}_k)\, M_k}, \qquad
+\mathbf{z} = \sum_{t=1}^{L} \alpha_t \mathbf{h}_t \in \mathbb{R}^{d}
+\label{eq:attn_pool}
+\end{equation}
+
+% =====================================================================
+% 2. Regression Objectives
+% =====================================================================
+% v1 E1-E4: Smooth L1 on raw DA [0, 100] (src/regression_head.py:83-84)
+\begin{equation}
+\mathcal{L}_{\text{reg}}^{\text{v1,SL1}} = \operatorname{SmoothL1}_{\beta=2.0}(\hat{y},\, y), \qquad y,\hat{y} \in [0, 100]
+\label{eq:v1_smoothl1}
+\end{equation}
+
+% v1 E5: Heteroscedastic NLL on raw DA [0, 100] (src/regression_head.py:45, 75-79)
+\begin{equation}
+\mathcal{L}_{\text{NLL}}^{\text{v1}} = \frac{1}{2}\exp(-s)(y - \hat{y})^2 + \frac{1}{2}s, \qquad s = \operatorname{clamp}(\log\hat{\sigma}^2, -4.6, 6.9)
+\label{eq:v1_nll}
+\end{equation}
+
+% v2.1-A/B/C & v2.2 Exp1: Smooth L1 on normalized DA [0, 1] (model_v22.py:166)
+\begin{equation}
+\mathcal{L}_{\text{reg}}^{\text{v2+,SL1}} = \operatorname{SmoothL1}_{\beta=1.0}(\hat{\mu}_{\text{norm}},\, \tilde{y}), \qquad \tilde{y} = \frac{y}{100} \in [0, 1]
+\label{eq:v2_smoothl1}
+\end{equation}
+
+% v2 (E6, E7), v2.1-D, v2.2 Exp2: Normalized Heteroscedastic NLL (model_v2.py:173-182, model_v22.py:159-164)
+\begin{equation}
+\mathcal{L}_{\text{NLL}}^{\text{v2+}} = \frac{1}{2}\exp(-s)(\tilde{y} - \hat{\mu}_{\text{norm}})^2 + \frac{1}{2}s, \qquad s = \operatorname{clamp}(\log\hat{\sigma}^2, -5.0, 5.0)
+\label{eq:hetero_nll}
+\end{equation}
+
+% =====================================================================
+% 3. Token Classification (src/token_head.py:61-69, focal_loss_v21.py:11-43)
+% =====================================================================
+\begin{equation}
+\mathcal{L}_{\text{focal}} = -\alpha_t (1 - p_t)^\gamma \log(p_t), \qquad \alpha_1 = 0.65,\; \alpha_0 = 0.35,\; \gamma = 2.0
+\label{eq:focal_loss}
+\end{equation}
+
+% =====================================================================
+% 4. v1 Cross-Signal Consistency (src/consistency_loss.py:33-77)
+%    NO stop-gradient on either branch: gradients flow to BOTH heads.
+% =====================================================================
+\begin{equation}
+\bar{p}_{\text{BAD}}^{\text{v1}} = \frac{\sum_{t=1}^{L} M_t^{\text{tok}}\, p_t(\text{BAD})}{\max\!\left(\sum_{t=1}^{L} M_t^{\text{tok}},\, 1\right)}, \qquad
+\hat{e}^{\text{v1}} = 1 - \operatorname{clip}\!\left(\frac{\hat{y}}{100}, 0, 1\right)
+\label{eq:v1_consistency_vars}
+\end{equation}
+
+\begin{equation}
+\mathcal{L}_{\text{cons}}^{\text{v1}} = \operatorname{SmoothL1}_{\beta=0.1}\!\left(\operatorname{ReLU}(|\hat{e}^{\text{v1}} - \bar{p}_{\text{BAD}}^{\text{v1}}| - 0.05),\, 0\right)
++ 0.5\,\mathbb{E}_{|\Delta\bar{p}_{ik}| > 0.1}\!\left[\operatorname{ReLU}\!\left(\operatorname{sign}(\bar{p}_i - \bar{p}_k)\frac{\hat{y}_i - \hat{y}_k}{100} + 0.05\right)\right]
+\label{eq:v1_consistency}
+\end{equation}
+
+% =====================================================================
+% 5. v2 / v2.1 / v2.2 Adaptive Cross-Signal Consistency
+%    (adaptive_consistency.py:55-114, adaptive_consistency_v21.py:51-98)
+% =====================================================================
+\begin{equation}
+c_t = 2\left|\operatorname{sg}[p_t(\text{BAD})] - 0.5\right| M_t^{\text{tok}}, \qquad
+\bar{p}_{w} = \frac{\sum_{t=1}^{L} c_t\, \operatorname{sg}[p_t(\text{BAD})]}{\max\!\left(\sum_{t=1}^{L} c_t,\, 10^{-6}\right)}
+\label{eq:weighted_bad_density}
+\end{equation}
+
+\begin{equation}
+w_{\text{unc}} = \operatorname{sg}\!\left[\exp\!\left(-\frac{0.5\,\sigma^2}{\bar{\sigma}^2 + 10^{-6}}\right)\right], \qquad
+\mathcal{L}_{\text{conc}}^{\text{v2+}} = \mathbb{E}_{\hat{\mu}_i - \hat{\mu}_j > 0.05}\!\left[\operatorname{ReLU}\!\left(\sqrt{\bar{p}_{w,i}} - \sqrt{\bar{p}_{w,j}} + 0.05\right)\right]
+\label{eq:v2_cons_aux}
+\end{equation}
+
+\begin{equation}
+\mathcal{L}_{\text{cons}}^{\text{v2+}} = \sigma(\theta_g) \left( \mathbb{E}\!\left[w_{\text{unc}} \cdot \operatorname{SmoothL1}_{\beta=1.0}\!\left(\sqrt{\max(\bar{p}_w, 10^{-6})},\; 1 - \hat{\mu}_{\text{norm}}\right)\right] + 0.5\,\mathcal{L}_{\text{conc}}^{\text{v2+}} \right)
+\label{eq:adaptive_consistency}
+\end{equation}
+
+% =====================================================================
+% 6. Language-Pair-Aware Ranking
+% =====================================================================
+% v1 (src/ranking_loss.py:36-65)
+\begin{equation}
+\mathcal{L}_{\text{rank}}^{\text{v1}} = \mathbb{E}_{(i,j) \in \mathcal{P}_{\text{v1}}}\!\left[\operatorname{ReLU}\!\left(-\operatorname{sign}(y_i - y_j)(\hat{y}_i - \hat{y}_j) + 2.0\right)\right], \qquad |y_i - y_j| \ge 5.0
+\label{eq:v1_rank}
+\end{equation}
+
+% v2.1 / v2.2 Within-LP Z-Score Ranking (language_ranking_v21.py:39-69; v2 uses gap>0.25, margin 0.20)
+\begin{equation}
+\mathcal{L}_{\text{rank}}^{\text{v2.1+}} = \frac{1}{|\mathcal{G}|}\sum_{g \in \mathcal{G}} \mathbb{E}_{\Delta z_{ij}^{(g)} > 0.20}\!\left[\operatorname{ReLU}\!\left(0.15\min(\Delta z_{ij}^{(g)}, 2.0) - (\hat{\mu}_{\text{norm},i} - \hat{\mu}_{\text{norm},j})\right)\right]
+\label{eq:within_lp_rank}
+\end{equation}
+
+% =====================================================================
+% 7. Total Multitask Training Objective
+% =====================================================================
+\begin{equation}
+\mathcal{L}_{\text{total}} = \lambda_{\text{reg}}\mathcal{L}_{\text{reg}} + \lambda_{\text{tok}}\mathcal{L}_{\text{tok}} + \lambda_{\text{cons}}\mathcal{L}_{\text{cons}} + \lambda_{\text{rank}}\mathcal{L}_{\text{rank}}
+\label{eq:total_loss}
+\end{equation}

@@ -1,0 +1,6 @@
+experiment,description,pearson_r,spearman_rho,cross_lingual_r,bad_f1,macro_f1,aurc
+e1_regression,Regression Head Only,0.1894,0.2119,-0.0191,0.1188,0.4274,18.2848
+e2_multitask,+ Token Error Detection Head,0.2017,0.227,0.053,0.388,0.5298,18.3011
+e3_consistency,+ Cross-Signal Consistency Loss,0.2002,0.2257,0.0489,0.085,0.4168,18.3502
+e4_ranking,+ Language-Balanced Margin Ranking,0.2109,0.2237,0.0463,0.0779,0.4138,18.1445
+e5_uncertainty,+ Heteroscedastic Uncertainty Calibration,0.3176,0.3642,0.3302,0.2984,0.4844,15.0099

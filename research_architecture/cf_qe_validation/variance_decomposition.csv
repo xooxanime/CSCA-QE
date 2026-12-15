@@ -1,0 +1,9 @@
+Metric,Value,Detail
+9-Class LP Linear Probe Accuracy (5-fold CV),0.5968,"std=0.0174, perm_mean=0.1372 (p<0.05)"
+9-Class LP Macro-F1 (5-fold CV),0.5801,5-fold stratified
+Total Z Variance Explained by LP (R^2),0.0787,Ridge alpha=1.0
+Total Z Variance Explained by DA (R^2),0.0243,Ridge alpha=1.0
+Partial R^2 of Z by LP | DA,0.0708,Additional variance explained by LP beyond DA
+Partial R^2 of Z by DA | LP,0.016,Additional variance explained by DA beyond LP
+Residual |Error| R^2 by DA alone,0.4807,v22_exp1_s42
+Residual |Error| R^2 by DA + LP,0.5904,LP ID strongly predicts residual QE error

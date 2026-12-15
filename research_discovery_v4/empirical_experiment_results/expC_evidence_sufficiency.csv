@@ -1,0 +1,7 @@
+Condition,Pred_Mean,Pred_Std,Unc_Mean,Unc_Std,Delta_Unc_vs_Orig,Mean_Abs_Pred_Shift,Pooled_r,Seen_r,Unseen_r,MAE
+1_Original,75.69,7.8,0.14,0.038,0.0,0.0,0.2072,0.3468,0.2389,20.09
+2_Partial_Source_50pct,79.6,5.98,0.124,0.026,-0.016,4.31,0.3122,0.2901,0.2982,21.82
+3_Contradictory_NegPrefix,75.08,7.88,0.142,0.04,0.002,0.77,0.2072,0.3493,0.2158,19.85
+4_Source_Omission_Empty,82.71,3.42,0.116,0.022,-0.023,7.75,0.3711,0.1122,0.4164,23.84
+5_Source_Mismatch_Shuffled,74.18,8.15,0.147,0.043,0.007,6.99,0.2368,0.0896,0.2774,20.16
+6_Source_Masked_Ctrl,80.45,4.62,0.119,0.021,-0.02,6.08,0.4451,0.2438,0.3601,22.14

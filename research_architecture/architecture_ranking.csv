@@ -1,0 +1,13 @@
+Rank,Direction_ID,Architecture_Name,Originality_30,Significance_25,Distinctiveness_20,Testability_15,Feasibility_10,Weighted_Score,Collision_Verdict
+1,D1,"CF-QE: Counterfactual Fluency-Adequacy Residual Factorization",7.5,8.5,8.0,8.5,8.5,8.10,"Partial overlap (Behnke 2022, Contrastive QE 2022) — structurally subtracts target-only fluency"
+2,D4,"EditSev-QE: Post-Edit-Derived Continuous Severity Aggregation",7.0,8.5,7.5,8.5,8.5,7.85,"Partial overlap (xCOMET 2024 uses MQM) — derives severity from post_edit without MQM"
+3,D10,"Anchor-QE: Direction-Normalized Anchor-Relative Quality",7.5,8.0,7.5,7.5,7.0,7.58,"Partial overlap (QuestEval / pseudo-refs) — self-anchoring cancels X-en offset"
+4,D2,"AsymCov-QE: Asymmetric Source-Coverage & Hallucination Bottleneck",4.5,8.0,7.0,8.0,7.5,6.70,"Very close to OTTAWA (ACL 2024 Findings)"
+5,D5,"CondErr-QE: Context-Conditioned Token Importance Gate",5.5,7.0,6.0,8.0,8.5,6.65,"Incremental variant of D4"
+6,D12,"Pyramid-QE: Multi-Scale Residual Pyramid Pooling",5.0,6.0,5.5,8.0,9.0,6.20,"Incremental pooling engineering"
+7,D7,"Route-QE: Dynamic Dual-Pathway Evidence Routing",5.0,6.5,6.0,6.5,6.5,5.95,"Overlaps MoE adapters; underpowered on 2.4k rows"
+8,D8,"Graph-QE: Cross-Lingual Structural Graph Correspondence",5.5,6.0,6.5,5.0,4.5,5.65,"Requires Indic parsers; high complexity"
+9,D3,"AdvDir-QE: Adversarial Language-Direction Invariant Subspace",3.5,6.5,5.0,7.5,8.0,5.60,"Standard DANN/GRL; risks erasing real quality shift"
+10,D6,"RelDecomp-QE: Decomposed Aleatoric-Epistemic Reliability Head",3.0,7.5,4.5,7.5,7.5,5.55,"Existing contribution (Zerva et al. 2022, TACL 2024)"
+11,D11,"Abstain-QE: Evidence-Sufficiency Selective Prediction",4.0,6.5,4.5,7.0,7.5,5.53,"Standard selective prediction (Geifman & El-Yaniv)"
+12,D9,"Disagree-QE: Local-Global Disagreement Abstention",4.5,5.0,5.0,6.5,7.5,5.33,"Falsified by data: r(DA, bad_ratio)=-0.133 means disagreement is normal"

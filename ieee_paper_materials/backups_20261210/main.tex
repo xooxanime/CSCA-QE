@@ -1,0 +1,96 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+
+\title{CSCA-QE: Cross-Signal Consistency Aware Multitask Multilingual Indic Machine Translation Quality Estimation}
+
+\author{
+\IEEEauthorblockN{Krishnam, Krishna Varshney, Harshit, and Kushagra}
+\IEEEauthorblockA{KIET Group of Institutions, Ghaziabad, Uttar Pradesh, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Machine translation quality estimation (QE) for low-resource Indic languages requires compact models that provide both holistic sentence-level Direct Assessment (DA) predictions and localized token-level error distributions. We present \textbf{CSCA-QE} (\textit{Cross-Signal Consistency Aware Quality Estimation}), a multitask framework evaluated on \texttt{MiniLM-L12} (118M) and \texttt{XLM-R-Base} (278M) backbones trained on 2,400 English-to-Indic (\texttt{en-X}) segments from IndicQE-APE and tested on a matched 2,443-example multilingual challenge slice spanning seen \texttt{en-X} and unseen \texttt{X-en} directions. Across three random seeds, our compact \texttt{v2.2 Exp1} configuration (lightweight additive attention pooling, normalized Smooth L1 regression, focal token loss, and language-pair-balanced sampling) achieves pooled Pearson $r=0.2956 \pm 0.0221$, Spearman $\rho=0.2900 \pm 0.0112$, calibrated MAE $17.25 \pm 0.19$, and token AUROC $0.5525 \pm 0.0254$, significantly outperforming single-task regression ($r=0.1894$, $p<10^{-4}$). With \texttt{XLM-R-Base} (\texttt{E7}), CSCA-QE reaches $r=0.3561$ (MAE $18.60$). Controlled ablations expose critical negative findings: naive bidirectional consistency in v1 collapses token BAD-F1 ($0.3880 \rightarrow 0.0850$), ground-truth binary BAD-token density correlates weakly with sentence DA ($r=-0.1331$), and heteroscedastic uncertainty collapses in v2.1/v2.2 (Spearman $-0.0494$), while remaining below large external \texttt{COMETKiwi} (560M, $r=0.6698$).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Machine Translation Quality Estimation, Indic Languages, Multitask Learning, Cross-Signal Consistency, Token-Level Error Detection, Heteroscedastic Uncertainty.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Reference-free Machine Translation Quality Estimation (QE) evaluates translation quality without human reference translations \cite{kepler2019openkiwi,rei2022cometkiwi}. While large pretrained evaluators such as \texttt{COMETKiwi} (560M) and \texttt{xCOMET} (3.5B+) achieve strong correlations on high-resource pairs \cite{rei2022cometkiwi,guerreiro2024xcomet}, low-resource Indic languages present severe challenges including script diversity, sparse word-level error annotations, and cross-lingual distribution shift \cite{kanojia2026indicqe,zerva2024wmtqe}. Moreover, predicting only a scalar sentence-level Direct Assessment (DA) score obscures where errors occur, whereas word-level \texttt{OK}/\texttt{BAD} error tags localize post-editing effort.
+
+In this work, we present and systematically audit \textbf{CSCA-QE}, a compact multitask Indic QE framework evolving across four experimental generations (v1, v2, v2.1, and v2.2). Rather than claiming state-of-the-art performance over massive external models, we investigate four mechanisms under strict compute and data constraints (2,400 training segments): (1) protected token-level error supervision with focal loss \cite{lin2017focal}, (2) cross-signal consistency between sentence degradation and aggregated token \texttt{BAD} density, (3) within-language-pair ranking, and (4) heteroscedastic uncertainty estimation. Our empirical audit documents both significant gains over single-task baselines and critical negative findings regarding consistency-induced interference, threshold-calibrated F1 illusions, and uncertainty collapse under unseen-direction shift.
+
+\section{Related Work}
+Neural QE transitioned from predictor-estimator architectures in \texttt{OpenKiwi} \cite{kepler2019openkiwi} to end-to-end multilingual cross-encoders such as \texttt{TransQuest} \cite{ranasinghe2020transquest}, \texttt{COMET} \cite{rei2020comet}, \texttt{UniTE} \cite{wan2022unite}, and \texttt{COMETKiwi} \cite{rei2022cometkiwi}. \texttt{xCOMET} \cite{guerreiro2024xcomet} unifies sentence scoring with fine-grained MQM error spans, but requires dense MQM annotations unavailable in IndicQE-APE \cite{kanojia2026indicqe}. Uncertainty quantification in MT evaluation has been studied via MC Dropout, Deep Ensembles \cite{glushkova2021uncertainty}, heteroscedastic regression \cite{zerva2022disentangling}, and conformal prediction \cite{zerva2024conformalizing}. Methodological pitfalls in pooled QE evaluation and partial-input bias were analyzed by Fomicheva and Specia \cite{fomicheva2019pitfalls} and Behnke et al. \cite{behnke2022bias}.
+
+\section{Dataset and Experimental Protocol}
+All models are trained on \texttt{train.parquet} from IndicQE-APE \cite{kanojia2026indicqe} ($N=2,400$; $2,167$ valid DA scores, mean $76.09 \pm 16.23$; only $960$ segments [$40.0\%$] contain \texttt{wtag} token labels) across six \texttt{en-X} directions (\texttt{en-ta}, \texttt{en-ml}, \texttt{en-mr}, \texttt{en-hi}: 480 each; \texttt{en-gu}, \texttt{en-te}: 240 each). Validation uses \texttt{val.parquet} ($N=3,081$; $3,050$ valid DA, mean $71.10 \pm 18.16$, $662$ with \texttt{wtag}) strictly for checkpoint selection, validation-only affine DA calibration, token temperature scaling ($T$), and classification threshold selection ($\tau^*$). All systems are evaluated on a matched 2,500-UID slice ($2,443$ valid DA, mean $64.69 \pm 21.91$) from \texttt{challenge.parquet}, comprising $1,867$ seen \texttt{en-X} ($70.09 \pm 18.33$) and $576$ unseen reverse \texttt{X-en} pairs (\texttt{et-en}, \texttt{ne-en}, \texttt{si-en}; $47.20 \pm 23.39$). Detailed split statistics are shown in Table~\ref{tab:dataset_stats}.
+
+\input{ieee_tables}
+
+\section{CSCA-QE Methodology}
+Given concatenated input $x = \text{[CLS]}\,\text{src}\,\text{[SEP]}\,\text{mt}\,\text{[SEP]}$ with attention mask $M \in \{0,1\}^{B \times L}$, a multilingual Transformer encoder (\texttt{MiniLM-L12}, $d=384$ \cite{wang2020minilm}; or \texttt{XLM-R-Base}, $d=768$ \cite{conneau2020xlmr}) produces token states $H \in \mathbb{R}^{B \times L \times d}$. Sentence pooling evolved from \texttt{[CLS]} (v1) to masked mean pooling (v2/v2.1) and lightweight additive attention pooling (v2.2, Eq.~\eqref{eq:attn_pool}), and all variants optimize a weighted multitask objective (Eq.~\eqref{eq:total_loss}):
+\input{ieee_equations}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/v22_architecture.png}
+\caption{CSCA-QE multitask architecture integrating sentence regression, token error detection, adaptive consistency, and within-language-pair ranking.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Regression and Uncertainty Objectives}
+In v1 (\texttt{E1--E4}), the regression head predicts $\hat{y} \in [0,100]$ under Smooth L1 loss ($\beta=2.0$, Eq.~\eqref{eq:v1_smoothl1}); \texttt{E5} introduces heteroscedastic Gaussian NLL on the raw $[0,100]$ scale with $s = \operatorname{clamp}(\log\hat{\sigma}^2, -4.6, 6.9)$ (Eq.~\eqref{eq:v1_nll}). To prevent variance inflation on $[0,100]$, v2 (\texttt{E6}, \texttt{E7}), v2.1, and v2.2 normalize targets to $\tilde{y} = y/100 \in [0,1]$ and clamp $s \in [-5.0, 5.0]$ (Eq.~\eqref{eq:hetero_nll}). Specifically, \texttt{v2.2 Exp1} disables uncertainty (\texttt{use\_uncertainty=False}) and uses normalized Smooth L1 (Eq.~\eqref{eq:v2_smoothl1}) with $(\lambda_{\text{reg}}, \lambda_{\text{tok}}, \lambda_{\text{cons}}, \lambda_{\text{rank}}) = (20.0, 2.0, 0.0, 0.0)$, whereas \texttt{v2.2 Exp2} activates normalized heteroscedastic NLL with $(25.0, 2.0, 0.15, 0.20)$ and language-pair-balanced sampling.
+
+\subsection{Token Classification Objective}
+Token logits $L_{\text{tok}} \in \mathbb{R}^{B \times L \times 2}$ (\texttt{OK}=0, \texttt{BAD}=1) are masked by $M_t^{\text{tok}} = \mathbb{I}[\text{target}_t \neq -100] \land M_t$ to exclude source, special, padding, and unlabeled tokens. Models use either class-weighted cross-entropy ($w=[1.0, 3.5]$) or focal loss ($\alpha_1=0.65, \gamma=2.0$, Eq.~\eqref{eq:focal_loss}). Temperature scaling and threshold calibration occur strictly during validation evaluation, never during training.
+
+\subsection{Cross-Signal Consistency: v1 vs. v2/v2.1/v2.2}
+In v1 (\texttt{E3--E5}), \texttt{CrossSignalConsistencyLoss} computes masked token \texttt{BAD} density $\bar{p}_{\text{BAD}}^{\text{v1}}$ and sentence degradation $\hat{e}^{\text{v1}}$ (Eq.~\eqref{eq:v1_consistency_vars}) and optimizes Eq.~\eqref{eq:v1_consistency}. \textbf{Crucially, neither branch is detached in v1:} gradients from both the density agreement term ($\text{slack}=0.05, \beta=0.1$) and the concordance term ($|\Delta\bar{p}|>0.1$) backpropagate into \textit{both} the sentence regression head and the token classification head. Because mean training DA is high ($76.09$), this bidirectional pressure suppressed \texttt{BAD} recall in \texttt{E3} ($\text{BAD-F1}=0.0850$).
+
+To protect token detection, v2 (\texttt{E7}), v2.1, and v2.2 introduce \texttt{stop\_token\_grad=True} ($\operatorname{sg}[p_t(\text{BAD})]$), confidence-weighted masked density $\bar{p}_w$ (Eq.~\eqref{eq:weighted_bad_density}), square-root severity mapping $\sqrt{\bar{p}_w}$, detached uncertainty attenuation $\operatorname{sg}[w_{\text{unc}}]$, and a learnable sigmoid gate $\sigma(\theta_g)$ (Eqs.~\eqref{eq:v2_cons_aux}--\eqref{eq:adaptive_consistency}). Consequently, the pointwise term updates the sentence regression branch while shielding the token head; moreover, because pair selection ($\hat{\mu}_i - \hat{\mu}_j > 0.05$) is nondifferentiable and $\bar{p}_w$ is detached, the v2+ concordance term updates only $\theta_g$.
+
+\subsection{Within-Language-Pair Ranking}
+In v1 (\texttt{src/ranking\_loss.py}), pairwise margin ranking ($|y_i - y_j| \ge 5.0$, margin $2.0$, Eq.~\eqref{eq:v1_rank}) conditionally restricts pairs to the same language pair when same-language pairs exist in the batch, falling back to cross-language pairs otherwise. In contrast, v2, v2.1, and v2.2 perform \textbf{strictly within-language-pair} z-score standardized ranking (Eq.~\eqref{eq:within_lp_rank}, never cross-language): v2 uses $\Delta z > 0.25$ and margin $0.20\min(\Delta z, 2.0)$, while v2.1/v2.2 use $\Delta z > 0.20$ and margin $0.15\min(\Delta z, 2.0)$, averaged per language pair and then across pairs.
+
+\section{Results and Ablation Analysis}
+Table~\ref{tab:main_results} summarizes all verified systems on the matched $2,443$-example challenge slice. Across three seeds, \texttt{v2.2 Exp1} achieves $r=0.2956 \pm 0.0221$, calibrated MAE $17.25 \pm 0.19$, token AUROC $0.5525 \pm 0.0254$, and token AUPRC $0.4348 \pm 0.0206$, significantly outperforming \texttt{v1 E1} ($\Delta r = +0.0814$ on seed 42, $p < 10^{-4}$ via paired bootstrap, $B=5,000$), \texttt{v2.1 D} ($\Delta r = +0.0904$, $p < 10^{-4}$), and \texttt{v2.2 Exp2} ($\Delta r = +0.0737$, $p < 10^{-4}$). Scaling the backbone to \texttt{XLM-R-Base} (\texttt{E7}) yields $r=0.3561$ (MAE $18.60$).
+
+Controlled ablations (Table~\ref{tab:ablations}, Fig.~\ref{fig:ablation}) and per-language diagnostics (Fig.~\ref{fig:lang}) reveal three key limitations: (1) ground-truth \texttt{da\_mean} and \texttt{sig\_bad\_density} correlate weakly ($r=-0.1331$ train, $-0.1062$ val), explaining why enforcing consistency hurts pooled $r$ (\texttt{Exp1} $0.2708 \rightarrow$ \texttt{Exp2} $0.1971$); (2) low validation-calibrated thresholds ($\tau^*=0.25$) yield $\text{BAD-F1}=0.5304$ in \texttt{Exp2} despite sub-random token AUROC ($0.4807$) and lower AUPRC ($0.3907$ vs. $0.4348$); and (3) heteroscedastic NLL collapses in v2.1/v2.2 (\texttt{Exp2} Unc $\rho = -0.0494$, 90\% interval coverage $66.8\%$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/v22_ablation_comparison.png}
+\caption{Controlled ablation comparison on MiniLM-L12 (seed 42, $N=2,443$).}
+\label{fig:ablation}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/v22_language_performance.png}
+\caption{Per-language-pair performance across seen \texttt{en-X} and unseen \texttt{X-en} directions.}
+\label{fig:lang}
+\end{figure}
+
+\section{Threats to Validity and Limitations}
+Key limitations include small training size (2,400 segments), 40\% \texttt{wtag} coverage, unseen \texttt{X-en} distribution shift (DA $47.20$ vs. $70.09$), poor Telugu (\texttt{en-te}) correlation across all models ($-0.0160$ to $0.0391$ in MiniLM/XLM-R), and capacity/data mismatch with external \texttt{COMETKiwi} (560M, $r=0.6698$).
+
+\section{Conclusion}
+CSCA-QE demonstrates that lightweight attention pooling, focal token supervision, and language-pair-balanced sampling (\texttt{v2.2 Exp1}) substantially improve compact Indic QE over single-task regression, while rigorous ablations show that naive consistency, raw BAD-density proxies, and unconstrained heteroscedastic heads fail under low-resource cross-lingual shift.
+
+\section*{Acknowledgment}
+The authors thank the creators of the IndicQE-APE benchmark \cite{kanojia2026indicqe} for making the multilingual Indic quality estimation dataset publicly available.
+
+\bibliographystyle{IEEEtran}
+\bibliography{ieee_references}
+
+\end{document}

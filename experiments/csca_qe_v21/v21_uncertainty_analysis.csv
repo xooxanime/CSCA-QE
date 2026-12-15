@@ -1,0 +1,11 @@
+Experiment,Predicts_Uncertainty,Uncertainty_Error_Spearman,AURC
+v21_a1_weighted_ce_s42,False,0.0,18.1877
+v21_a2_focal_loss_s42,False,0.0,17.9147
+v21_b_adaptive_consistency_s42,False,0.0,18.1835
+v21_c_language_ranking_s42,False,0.0,18.3432
+v21_d_full_csca_v21_s42,True,0.0177,17.9653
+v21_ablation_no_cons_s42,True,-0.0049,18.2326
+v21_ablation_no_rank_s42,True,0.0246,17.938
+v21_ablation_no_unc_s42,False,0.0,18.3051
+v21_a2_focal_loss_s43,False,0.0,17.3751
+v21_a2_focal_loss_s44,False,0.0,17.6154

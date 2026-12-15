@@ -1,0 +1,30 @@
+experiment:
+  name: e3_consistency
+  description: "Multitask model with cross-signal consistency regularizer"
+
+model:
+  name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  max_length: 96
+  dropout: 0.1
+  predict_variance: false
+
+training:
+  batch_size: 16
+  eval_batch_size: 32
+  learning_rate: 3e-5
+  epochs: 2
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 1
+  seed: 42
+  val_eval_size: 800
+  test_eval_size: 2500
+
+loss:
+  regression_weight: 1.0
+  regression_loss_type: smooth_l1
+  token_weight: 1.0
+  bad_token_weight: 3.5
+  use_focal_token_loss: false
+  consistency_weight: 0.15
+  ranking_weight: 0.0

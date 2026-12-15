@@ -1,0 +1,5 @@
+Experiment,Unc_Std,Unc_Error_Spearman,Interval_Coverage_90,AURC
+v22_exp1_attn_focal_s42,0.0,0.0,0.0,17.0035
+v22_exp2_full_csca_s42,3.7162,-0.0494,0.668,18.3669
+v22_exp1_attn_focal_s43,0.0,0.0,0.0,17.5081
+v22_exp1_attn_focal_s44,0.0,0.0,0.0,17.0299

@@ -1,0 +1,74 @@
+{
+  "e1_regression": {
+    "baseline_name": "E1 (Regression Baseline)",
+    "comparison": "E5 vs E1 (Regression Baseline)",
+    "results": {
+      "observed_diff_r": 0.1282100452624132,
+      "p_value_r": 0.0,
+      "ci_95_r": [
+        0.10505505828318787,
+        0.1534075986006873
+      ],
+      "observed_diff_rho": 0.15227818063030749,
+      "p_value_rho": 0.0,
+      "ci_95_rho": [
+        0.12920041128594062,
+        0.17750942013077173
+      ]
+    }
+  },
+  "e2_multitask": {
+    "baseline_name": "E2 (Multitask Reg+Tok)",
+    "comparison": "E5 vs E2 (Multitask Reg+Tok)",
+    "results": {
+      "observed_diff_r": 0.11590555156164886,
+      "p_value_r": 0.0,
+      "ci_95_r": [
+        0.09493312753342076,
+        0.138388465720444
+      ],
+      "observed_diff_rho": 0.1371729757532002,
+      "p_value_rho": 0.0,
+      "ci_95_rho": [
+        0.11417159409404759,
+        0.1607766022252746
+      ]
+    }
+  },
+  "e3_consistency": {
+    "baseline_name": "E3 (+Consistency)",
+    "comparison": "E5 vs E3 (+Consistency)",
+    "results": {
+      "observed_diff_r": 0.11737966629504823,
+      "p_value_r": 0.0,
+      "ci_95_r": [
+        0.09706721748205613,
+        0.13963951393722682
+      ],
+      "observed_diff_rho": 0.13849603353951717,
+      "p_value_rho": 0.0,
+      "ci_95_rho": [
+        0.11610054258327823,
+        0.16214423187221172
+      ]
+    }
+  },
+  "e4_ranking": {
+    "baseline_name": "E4 (+Ranking)",
+    "comparison": "E5 vs E4 (+Ranking)",
+    "results": {
+      "observed_diff_r": 0.10666607658544297,
+      "p_value_r": 0.0,
+      "ci_95_r": [
+        0.0855940276887228,
+        0.13014905532628207
+      ],
+      "observed_diff_rho": 0.1405243244730302,
+      "p_value_rho": 0.0,
+      "ci_95_rho": [
+        0.1164920419600299,
+        0.16547708769910813
+      ]
+    }
+  }
+}

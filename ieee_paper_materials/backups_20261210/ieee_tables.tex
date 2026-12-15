@@ -1,0 +1,66 @@
+% IEEE LaTeX Tables for CSCA-QE Manuscript
+% Requires: \usepackage{booktabs}
+
+\begin{table*}[t]
+\centering
+\caption{Dataset Split Statistics from IndicQE-APE and Multilingual Challenge Benchmark.}
+\label{tab:dataset_stats}
+\begin{tabular}{lrrrrrl}
+\toprule
+\textbf{Split} & \textbf{Total} & \textbf{Valid DA} & \textbf{DA Mean $\pm$ Std} & \textbf{Word-Tag} & \textbf{Post-Edit} & \textbf{Directions} \\
+\midrule
+Train (\texttt{train.parquet}) & 2,400 & 2,167 & $76.09 \pm 16.23$ & 960 (40.0\%) & 1,609 & 6 \texttt{en-X} \\
+Validation (\texttt{val.parquet}) & 3,081 & 3,050 & $71.10 \pm 18.16$ & 662 (21.5\%) & 1,565 & 6 \texttt{en-X} \\
+Full Test (\texttt{test.parquet}) & 10,032 & 9,730 & $70.36 \pm 18.39$ & 3,181 (31.7\%) & 6,518 & 6 \texttt{en-X} \\
+Challenge (\texttt{challenge.parquet}) & 13,032 & 12,730 & $64.95 \pm 22.02$ & 3,181 (24.4\%) & 8,860 & 6 \texttt{en-X} + 3 \texttt{X-en} \\
+\textbf{Matched Eval Slice} & \textbf{2,500} & \textbf{2,443} & $\mathbf{64.69 \pm 21.91}$ & Subset & --- & 1,867 \texttt{en-X} + 576 \texttt{X-en} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Main Benchmark Comparison on the Matched 2,443-Example Multilingual Challenge Slice.}
+\label{tab:main_results}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccccccccccc}
+\toprule
+\textbf{System} & \textbf{Backbone} & \textbf{Ep.} & \textbf{Pooled $r$} & \textbf{Pooled $\rho$} & \textbf{MAE (Raw/Cal)} & \textbf{Macro $r$} & \textbf{BAD-F1@0.50} & \textbf{BAD-F1 (Cal)} & \textbf{AUROC} & \textbf{AUPRC} & \textbf{Unc $\rho$} \\
+\midrule
+v1 E1 (Regression) & MiniLM-L12 & 5 & 0.1894 & 0.2119 & 19.96 / --- & 0.2463 & 0.1188 & N/A & N/A & N/A & 0.0000 \\
+v1 E2 (Multitask) & MiniLM-L12 & 5 & 0.2017 & 0.2270 & 19.97 / --- & 0.2424 & 0.3880 & N/A & N/A & N/A & 0.0000 \\
+v1 E3 (+Consistency) & MiniLM-L12 & 5 & 0.2002 & 0.2257 & 20.03 / --- & N/A & 0.0850 & N/A & N/A & N/A & N/A \\
+v1 E4 (+Ranking) & MiniLM-L12 & 5 & 0.2109 & 0.2237 & 19.82 / --- & N/A & 0.0779 & N/A & N/A & N/A & N/A \\
+v1 E5 (+Uncertainty) & MiniLM-L12 & 5 & 0.3176 & 0.3642 & 19.48 / --- & 0.2947 & 0.2984 & N/A & N/A & N/A & 0.1937 \\
+\midrule
+v2 E6 (Strong) & XLM-R-Base & 3 & 0.3370 & 0.3454 & 19.06 / --- & 0.3789 & 0.4451 & 0.5246 & N/A & N/A & 0.1789 \\
+v2 E7 (+Adapt. Cons.) & XLM-R-Base & 3 & \textbf{0.3561} & \textbf{0.3630} & \textbf{18.60} / --- & N/A & 0.2954 & 0.4877 & N/A & N/A & 0.1861 \\
+\midrule
+v2.1 A2 (Focal, s42) & MiniLM-L12 & 3 & 0.2426 & 0.2221 & 19.53 / --- & 0.3122 & N/A & 0.5369 & \textbf{0.5815} & N/A & 0.0000 \\
+v2.1 D (Full, s42) & MiniLM-L12 & 3 & 0.1804 & 0.1856 & 19.75 / --- & 0.3031 & N/A & \textbf{0.5674} & 0.4752 & N/A & 0.0177 \\
+v2.2 Exp1 (3-seed) & MiniLM-L12 & 2 & $0.2956 \pm 0.022$ & $0.2900 \pm 0.011$ & 18.75 / \textbf{17.25} & $0.2766 \pm 0.049$ & $0.0775 \pm 0.104$ & $0.5430 \pm 0.028$ & $0.5525 \pm 0.025$ & \textbf{0.4348} & 0.0000 \\
+v2.2 Exp2 (Full, s42) & MiniLM-L12 & 2 & 0.1971 & 0.2048 & 19.29 / 17.72 & 0.2751 & 0.0003 & 0.5304 & 0.4807 & 0.3907 & -0.0494 \\
+\midrule
+COMETKiwi (External) & InfoXLM-L (560M) & --- & 0.6698 & 0.6738 & 15.30 / --- & 0.6142 & N/A & N/A & N/A & N/A & N/A \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Controlled Component Ablations on MiniLM-L12 (Seed 42, $N=2,443$).}
+\label{tab:ablations}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Variant} & \textbf{Pooled $r$} & \textbf{Macro $r$} & \textbf{BAD-F1 (Cal)} & \textbf{AUROC} & \textbf{Unc $\rho$} \\
+\midrule
+v2.1 D (Full) & 0.1804 & 0.3031 & 0.5674 & 0.4752 & 0.0177 \\
+\quad $-$ Consistency & 0.1661 & 0.2936 & 0.5674 & 0.4712 & -0.0049 \\
+\quad $-$ Ranking & 0.1896 & \textbf{0.3041} & 0.5674 & 0.4814 & 0.0246 \\
+\quad $-$ Uncertainty & 0.1268 & 0.2599 & 0.4658 & \textbf{0.5835} & 0.0000 \\
+\midrule
+v2.2 Exp1 (Attn+Focal) & \textbf{0.2708} & 0.2240 & 0.5573 & 0.5774 & 0.0000 \\
+v2.2 Exp2 (Full) & 0.1971 & 0.2751 & 0.5304 & 0.4807 & -0.0494 \\
+\bottomrule
+\end{tabular}
+\end{table}
