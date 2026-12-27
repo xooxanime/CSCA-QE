@@ -19,3 +19,4 @@ Thumbs.db
 # Raw/large intermediate data (keep small sample_examples.json & processed results)
 data/raw/
 data/processed/*.parquet
+research_v3/hf_cache/

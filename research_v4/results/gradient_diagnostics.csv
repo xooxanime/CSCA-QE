@@ -1,0 +1,3 @@
+module,da_grad_norm,gate_grad_norm,token_head_grad,encoder_grad_norm
+orig_concordance_only,0.0,0.07561931014060974,0.0,
+corrected_consistency_full,0.19896560907363892,0.08937365561723709,0.0,0.13672351837158203

@@ -1,0 +1,4 @@
+seed_a,seed_b,word_prob_pearson_r,word_prob_spearman_rho,seg_mean_bad_pearson_r,sent_score_pearson_r,agree_at_050,kappa_at_050,agree_at_median,kappa_at_median
+42,43,0.3831,0.3273,0.192,0.6942,0.8917,0.0817,0.5788,0.1576
+42,44,0.369,0.3822,0.3761,0.7191,0.8928,0.0335,0.6439,0.2877
+43,44,-0.1413,-0.2201,-0.436,0.84,0.9849,0.0154,0.3882,-0.2236

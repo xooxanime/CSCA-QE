@@ -1,0 +1,18 @@
+experiment,source_type,split,n_da,pearson_r,spearman_rho,mae_raw,mae_cal,rmse_raw,subword_auroc,word_auroc,subword_auprc,word_auprc,bad_f1_050,notes
+v22_exp1_attn_focal_s42,reproduced_checkpoint,val_sample_1000_s42,992,0.3966,0.3669,13.4366,,16.9598,,,,,,Matches saved best_val_r=0.3966 (diff=-0.00000)
+v22_exp1_attn_focal_s42,reproduced_checkpoint,val_full_3081,3050,0.3519,0.3491,13.7641,13.7386,17.6465,0.5978,0.6026,0.3667,0.3741,0.2684,"a=0.7601, b=13.7984, saved_T=0.2755, n_sw=23578, n_wd=12697"
+v22_exp1_attn_focal_s42,saved_metrics_json,challenge_2500_slice_2443da,2443,0.2708,0.2785,18.4767,17.4179,23.7117,0.5774,,0.4577,,0.1971,Saved cal BAD-F1=0.5573 at th=0.25
+v22_exp1_attn_focal_s43,reproduced_checkpoint,val_sample_1000_s43,993,0.3952,0.3838,13.9006,,17.8688,,,,,,Matches saved best_val_r=0.3952 (diff=+0.00000)
+v22_exp1_attn_focal_s43,reproduced_checkpoint,val_full_3081,3050,0.3838,0.3807,14.1259,13.7147,18.2756,0.5928,0.6078,0.3603,0.369,0.041,"a=0.8642, b=3.4503, saved_T=0.2000, n_sw=23578, n_wd=12697"
+v22_exp1_attn_focal_s43,saved_metrics_json,challenge_2500_slice_2443da,2443,0.3029,0.3009,19.1929,17.293,24.701,0.5267,,0.4175,,0.0272,Saved cal BAD-F1=0.5110 at th=0.25
+v22_exp1_attn_focal_s44,reproduced_checkpoint,val_sample_1000_s44,992,0.4315,0.4308,13.6206,,17.7104,,,,,,Matches saved best_val_r=0.4315 (diff=-0.00000)
+v22_exp1_attn_focal_s44,reproduced_checkpoint,val_full_3081,3050,0.4295,0.4081,13.6084,13.3137,17.5721,0.5364,0.524,0.2989,0.2903,0.0143,"a=0.8980, b=1.6382, saved_T=0.2492, n_sw=23578, n_wd=12697"
+v22_exp1_attn_focal_s44,saved_metrics_json,challenge_2500_slice_2443da,2443,0.3132,0.2905,18.5689,17.0386,24.0497,0.5535,,0.4291,,0.0082,Saved cal BAD-F1=0.5608 at th=0.25
+v22_exp2_full_csca_s42,reproduced_checkpoint,val_sample_1000_s42,992,0.3927,0.3808,13.7423,,17.2445,,,,,,Matches saved best_val_r=0.3927 (diff=-0.00000)
+v22_exp2_full_csca_s42,reproduced_checkpoint,val_full_3081,3050,0.3693,0.3636,13.9125,13.5309,17.6416,0.5612,0.5709,0.3131,0.3149,0.0,"a=0.8850, b=3.6917, saved_T=0.2432, n_sw=23578, n_wd=12697"
+v22_exp2_full_csca_s42,saved_metrics_json,challenge_2500_slice_2443da,2443,0.1971,0.2048,19.2903,17.7191,24.8584,0.4807,,0.3907,,0.0003,Saved cal BAD-F1=0.5304 at th=0.25
+v22_exp1_3seed_reported,reported_paper_results,challenge_2500_slice_2443da,2443,0.2956,0.29,,17.25,,0.5525,,0.4348,,,BAD-F1=0.5430 +/- 0.0278
+v22_exp2_s42_reported,reported_paper_results,challenge_2500_slice_2443da,2443,0.1971,0.2048,,17.72,,0.4807,,0.3907,,,Reported in prompt
+xlmr_e7_reported,saved_metrics_json,challenge_2500_slice_2443da,2443,0.3561,0.363,18.6,,24.34,,,,,,e7_adaptive_consistency_metrics.json (3 epochs XLM-R-Base)
+cometkiwi_saved,saved_metrics_json,challenge_2500_slice_2443da,2443,0.6698,0.6738,15.3,,18.37,,,,,,cometkiwi_matched_eval.json (wmt22-cometkiwi-da)
+v22_exp1_attn_focal_s42,recomputed_saved_csv,challenge_2500_slice_2443da,2443,0.2708,0.2785,18.4767,17.4179,23.7117,,,,,,Recomputed from saved CSV (matches JSON exactly)

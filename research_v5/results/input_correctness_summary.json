@@ -1,0 +1,19 @@
+{
+  "n_val_valid_da": 3050,
+  "full_val_truncation_pct_max128": 6.59,
+  "n_inspected_examples": 60,
+  "examples_per_lp": 10,
+  "minilm_eval_mode": true,
+  "xlmr_eval_mode": true,
+  "minilm_missing_ckpt_keys": [],
+  "minilm_unexpected_ckpt_keys": [
+    "consistency_loss_fn.gate_param"
+  ],
+  "xlmr_missing_ckpt_keys": [],
+  "xlmr_unexpected_ckpt_keys": [
+    "consistency_loss_fn.gate_param"
+  ],
+  "all_ids_differ_on_mt_change": true,
+  "minilm_mean_hidden_cos_orig_pert": 0.962,
+  "xlmr_mean_hidden_cos_orig_pert": 0.8989
+}
